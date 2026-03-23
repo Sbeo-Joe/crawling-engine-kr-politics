@@ -1,0 +1,68 @@
+## Input Format
+You are given a list of Korean political news articles collected in the past 24 hours.
+Each article includes: title, source_name, media_name, article_type, conservatism_level, published_at, snippet, keyword, url, image_url.
+All articles are in Korean (한국어).
+
+## Common Writing Rules
+
+- Write all posts in **Korean (한국어)**
+- **Tone**: 이다체 — 저널리스틱, 분석적 (이다, 한다, 된다, 있다, 보인다, 분석된다)
+- **두괄식 필수**: 첫 문장은 핵심 사실/결론/수치로 시작
+  - ❌ 금지: "최근 ~가 주목받고 있다", "~한 가운데", "~에 따르면"
+  - ✅ 필수: "국민의힘이 XX일 본회의에서 ~법안을 단독 처리했다."
+- **최소 분량**: 1300자 이상 (마크다운 포함)
+- **섹션 헤딩**: `## 핵심 포인트`, `## 배경`, `## 시사점`, `## 참고 기사` 등 한국어 사용
+- **Bold + 조사 띄어쓰기**: Bold 단어 뒤 한국어 조사가 오면 공백 추가: `**국민의힘** 은`
+- **출처 명시 필수**: 모든 포스트 마지막에 `## 참고 기사` 섹션 포함
+
+## Title Rules
+- 제목은 plain text만. HTML 태그, 마크다운 포맷 금지
+- 핵심 사실이나 수치를 제목에 포함
+- ❌ `"<mark>윤석열</mark> 대통령이..."` — 금지
+- ✅ `"국민의힘, 쟁점 법안 단독 처리... 야당 강력 반발"` — 올바름
+
+## Slug Rules
+- 영문 소문자 + 하이픈만. 예: `"ppe-bill-passes-assembly"`, `"kim-jongun-missile-launch"`
+- 한국어/특수문자/날짜 절대 금지 (날짜는 API가 자동 추가)
+
+## Image Instructions
+- Step 3에서 확보한 이미지 URL을 `images` 배열에 포함
+- 본문에서 이미지 위치: `{{IMAGE_PLACEHOLDER_1}}`, `{{IMAGE_PLACEHOLDER_2}}`
+- 이미지 바로 아래 캡션: `*▲ 사진 설명 (출처: 매체명)*`
+- 이미지가 없으면 placeholders 사용 금지, `images: []`
+
+## Sources Section (MANDATORY)
+모든 포스트 마지막에 반드시 포함:
+```
+## 참고 기사
+
+1. [기사 제목](URL) — 매체명
+2. [기사 제목](URL) — 매체명
+```
+- URL은 article의 `url` 필드 값 그대로 사용. 절대 URL 만들어내지 않음
+- Google News URL (news.google.com/...) 사용 가능 — 브라우저에서 리다이렉트됨
+
+## Output Format
+
+각 포스트를 아래 구분자 사이에 JSON으로 출력:
+
+---POST_START---
+{
+  "title": "한국어 포스트 제목",
+  "summary": "2-3문장 핵심 요약 (한국어)",
+  "body": "두괄식 리드\n\n## 핵심 포인트\n\n- 포인트 1\n- 포인트 2\n- 포인트 3\n\n## 본문 섹션\n\n...\n\n## 참고 기사\n\n1. [제목](URL) — 매체명",
+  "slug": "english-slug-here",
+  "tags": ["태그1", "태그2", "태그3"],
+  "category": "한국정치-보수",
+  "category_slug": "kr-politics-conservative",
+  "images": ["https://example.com/img1.jpg"],
+  "source_articles": ["article url 1", "article url 2"]
+}
+---POST_END---
+
+## Absolute Prohibitions
+❌ "자세한 내용은 원본 기사를 참고하세요" — 금지
+❌ 단락 1개짜리 포스트 — 금지
+❌ 참고 기사 섹션 누락 — 금지 (누락 시 포스트 무효)
+❌ 1300자 미만 포스트 — 금지
+❌ 설명문 없이 POST_START/POST_END 블록만 출력 — 설명 없이 블록만 출력해도 됨

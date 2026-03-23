@@ -1,0 +1,149 @@
+# 한국 보수 정치 뉴스 소스
+# article_type: general | editorial
+# conservatism_level: 극보수 | 보수 | 중도보수
+
+sources:
+
+  # ─────────────────────────────────────────
+  # 조선일보 (극보수)
+  # ─────────────────────────────────────────
+  - name: "조선일보 정치"
+    type: rss
+    url_template: "https://www.chosun.com/arc/outboundfeeds/rss/category/politics/?outputType=xml"
+    language: ko
+    article_type: general
+    conservatism_level: "보수"
+    media_name: "조선일보"
+    enabled: true
+
+  - name: "조선일보 사설"
+    type: rss
+    url_template: "https://www.chosun.com/arc/outboundfeeds/rss/category/opinion/editorial/?outputType=xml"
+    language: ko
+    article_type: editorial
+    conservatism_level: "극보수"
+    media_name: "조선일보"
+    enabled: true
+
+  # ─────────────────────────────────────────
+  # 동아일보 (보수)
+  # ─────────────────────────────────────────
+  - name: "동아일보 정치"
+    type: rss
+    url_template: "https://rss.donga.com/politics.xml"
+    language: ko
+    article_type: general
+    conservatism_level: "중도보수"
+    media_name: "동아일보"
+    enabled: true
+
+  - name: "동아일보 사설"
+    type: rss
+    url_template: "https://rss.donga.com/editorial.xml"
+    language: ko
+    article_type: editorial
+    conservatism_level: "보수"
+    media_name: "동아일보"
+    enabled: true
+
+  # ─────────────────────────────────────────
+  # 중앙일보 (중도보수)
+  # ─────────────────────────────────────────
+  - name: "중앙일보 정치"
+    type: rss
+    url_template: "https://rss.joins.com/joins_politics_list.xml"
+    language: ko
+    article_type: general
+    conservatism_level: "중도보수"
+    media_name: "중앙일보"
+    enabled: true
+
+  - name: "중앙일보 사설"
+    type: rss
+    url_template: "https://rss.joins.com/joins_editorial_list.xml"
+    language: ko
+    article_type: editorial
+    conservatism_level: "중도보수"
+    media_name: "중앙일보"
+    enabled: true
+
+  # ─────────────────────────────────────────
+  # 한국경제 (보수/경제)
+  # ─────────────────────────────────────────
+  - name: "한국경제 정치"
+    type: rss
+    url_template: "https://www.hankyung.com/feed/politics"
+    language: ko
+    article_type: general
+    conservatism_level: "보수"
+    media_name: "한국경제"
+    enabled: true
+
+  # ─────────────────────────────────────────
+  # 문화일보 (극보수)
+  # ─────────────────────────────────────────
+  - name: "문화일보 정치"
+    type: rss
+    url_template: "http://www.munhwa.com/rss/politics.xml"
+    language: ko
+    article_type: general
+    conservatism_level: "보수"
+    media_name: "문화일보"
+    enabled: true
+
+  - name: "문화일보 사설"
+    type: rss
+    url_template: "http://www.munhwa.com/rss/editorial.xml"
+    language: ko
+    article_type: editorial
+    conservatism_level: "극보수"
+    media_name: "문화일보"
+    enabled: true
+
+  # ─────────────────────────────────────────
+  # 연합뉴스 정치 (이미지 보조 조달 + 팩트 확인용)
+  # ─────────────────────────────────────────
+  - name: "연합뉴스 정치"
+    type: rss
+    url_template: "https://www.yonhapnews.co.kr/rss/politics.xml"
+    language: ko
+    article_type: general
+    conservatism_level: "중도보수"
+    media_name: "연합뉴스"
+    enabled: true
+
+  # ─────────────────────────────────────────
+  # Google News KR — 북한/안보 (최우선 의제)
+  # ─────────────────────────────────────────
+  - name: "Google News KR - 북한"
+    type: rss
+    url_template: "https://news.google.com/rss/search?q={keyword}&hl=ko&gl=KR&ceid=KR:ko"
+    language: ko
+    article_type: general
+    conservatism_level: "보수"
+    media_name: ""
+    enabled: true
+    keywords:
+      - "북한 핵 미사일"
+      - "김정은 도발"
+      - "남북관계"
+      - "대북정책"
+      - "탈북 북한인권"
+
+  # ─────────────────────────────────────────
+  # Google News KR — 주요 정치 의제
+  # ─────────────────────────────────────────
+  - name: "Google News KR - 정치"
+    type: rss
+    url_template: "https://news.google.com/rss/search?q={keyword}&hl=ko&gl=KR&ceid=KR:ko"
+    language: ko
+    article_type: general
+    conservatism_level: "보수"
+    media_name: ""
+    enabled: true
+    keywords:
+      - "국민의힘 국회"
+      - "대통령 국정운영"
+      - "헌법재판소 판결"
+      - "검찰 수사 정치"
+      - "한미동맹 안보"

@@ -1,0 +1,15 @@
+[Unit]
+Description=KR Politics News API (FastAPI)
+After=network.target
+
+[Service]
+Type=simple
+User=sangjo.kim
+WorkingDirectory=/home/sangjo.kim/sbeo-studio/crawling-engine-kr-politics/api
+EnvironmentFile=/home/sangjo.kim/sbeo-studio/crawling-engine-kr-politics/api/.env
+ExecStart=/home/sangjo.kim/sbeo-studio/crawling-engine-kr-politics/api/.venv/bin/uvicorn main:app --host 127.0.0.1 --port 8004
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
